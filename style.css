@@ -54,8 +54,9 @@ h2 i, h1 i { color: var(--taupe); font-style: italic; }
   z-index: 5;
   top: 50%;
   left: 50%;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: space-between;
+  justify-content: center;
   width: 54px;
   height: 54px;
   border: 1px solid #ffffff88;
