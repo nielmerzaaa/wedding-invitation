@@ -87,7 +87,7 @@ body.site-entered .site-header, body.site-entered main, body.site-entered footer
 .brand { flex: 0 0 auto; font: 28px var(--serif); letter-spacing: 2px; }
 .brand i { color: var(--taupe); }
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
-.site-nav a, .sound-toggle { font-size: 9px; letter-spacing: 1.6px; font-weight: 500; }
+.site-nav a, .sound-toggle { font-size: 18px; letter-spacing: 1.6px; font-weight: 500; }
 .site-nav a { position: relative; padding: 8px 0; }
 .site-nav a::after { position: absolute; right: 0; bottom: 2px; left: 0; height: 1px; background: var(--taupe); content: ""; transform: scaleX(0); transform-origin: right; transition: transform .25s; }
 .site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
@@ -487,5 +487,33 @@ footer { display: flex; justify-content: space-between; padding: 24px 6vw; color
     background-position: center center;
     background-repeat: no-repeat;
     background-color: #eee5d9;
+  }
+}
+
+/* MOBILE HEADER — CORRECT ALIGNMENT */
+@media (max-width: 760px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .sound-toggle {
+    order: 2;
+    margin-left: auto;
+  
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    order: 3;
+    display: block;
+    margin-left: 0;
   }
 }
