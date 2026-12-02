@@ -1,8 +1,8 @@
 
-// ==========================================
-// REINIEL & JANINE WEDDING WEBSITE
-// December 18, 2026
-// ==========================================
+/* ==========================================
+   REINIEL & JANINE WEDDING WEBSITE
+   December 18, 2026
+========================================== */
 
 // GOOGLE FORM RSVP LINK
 const GOOGLE_FORM_URL =
@@ -13,6 +13,11 @@ const weddingDate = new Date(2026, 11, 18, 0, 0, 0);
 
 // ELEMENT SELECTOR
 const $ = (id) => document.getElementById(id);
+
+// REDUCED MOTION PREFERENCE
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
 
 // ==========================================
@@ -55,20 +60,48 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
 window.setInterval(updateCountdown, 1000);
 
 
 // ==========================================
-// 2. INVITATION ENVELOPE OPENING
+// 2. ENVELOPE OPENING AND WEBSITE TRANSITION
 // ==========================================
 
 const gate = $("invitationGate");
 const envelope = $("openInvitation");
-const message = $("invitationMessage");
+const invitationHint = $("invitationHint");
 
 let envelopeOpened = false;
 
-if (gate && envelope && message) {
+function openWeddingWebsite() {
+
+  if (!gate) return;
+
+  // Begin fading out the invitation screen
+  gate.classList.add("leaving");
+
+  document.body.classList.add("site-entered");
+
+  // Remove the opening screen after the transition
+  window.setTimeout(() => {
+
+    gate.hidden = true;
+
+    // Ensure the main page starts at the top
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+
+    // Reveal the main website
+    document.body.classList.add("website-visible");
+
+  }, prefersReducedMotion ? 50 : 1000);
+
+}
+
+if (gate && envelope) {
 
   envelope.addEventListener("click", () => {
 
@@ -76,24 +109,29 @@ if (gate && envelope && message) {
 
     envelopeOpened = true;
 
+    // Prevent repeated clicking
+    envelope.disabled = true;
+
+    // Open the envelope
     envelope.classList.add("opened");
 
-    if ($("invitationHint")) {
-      $("invitationHint").textContent =
-        "YOUR INVITATION IS OPEN";
+    // Update opening hint
+    if (invitationHint) {
+      invitationHint.textContent =
+        "WITH LOVE, REINIEL & JANINE";
+
+      invitationHint.style.opacity = "0";
     }
 
+    // Start music directly from the guest's click
+    startMusic();
+
+    // Give the envelope time to open before fading
     window.setTimeout(() => {
 
-      message.classList.add("show");
+      openWeddingWebsite();
 
-      message.setAttribute("aria-hidden", "false");
-
-      if ($("enterWebsite")) {
-        $("enterWebsite").focus();
-      }
-
-    }, 650);
+    }, prefersReducedMotion ? 50 : 1500);
 
   });
 
@@ -152,7 +190,17 @@ async function startMusic() {
 
 }
 
-if (soundButton && music) {
+function stopMusic() {
+
+  if (!music) return;
+
+  music.pause();
+
+  updateSoundButton();
+
+}
+
+if (music && soundButton) {
 
   soundButton.addEventListener("click", async () => {
 
@@ -162,23 +210,14 @@ if (soundButton && music) {
 
     } else {
 
-      music.pause();
-
-      updateSoundButton();
+      stopMusic();
 
     }
 
   });
 
-  music.addEventListener(
-    "play",
-    updateSoundButton
-  );
-
-  music.addEventListener(
-    "pause",
-    updateSoundButton
-  );
+  music.addEventListener("play", updateSoundButton);
+  music.addEventListener("pause", updateSoundButton);
 
   updateSoundButton();
 
@@ -186,44 +225,7 @@ if (soundButton && music) {
 
 
 // ==========================================
-// 4. ENTER WEDDING WEBSITE
-// ==========================================
-
-const enterWebsite = $("enterWebsite");
-
-if (enterWebsite && gate) {
-
-  enterWebsite.addEventListener("click", async () => {
-
-    document.body.classList.add("site-entered");
-
-    gate.classList.add("leaving");
-
-    // Start music after the guest clicks.
-    await startMusic();
-
-    window.setTimeout(() => {
-
-      gate.hidden = true;
-
-      const home = $("home");
-
-      if (home) {
-        home.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-
-    }, 850);
-
-  });
-
-}
-
-
-// ==========================================
-// 5. GOOGLE FORMS RSVP CONNECTION
+// 4. GOOGLE FORMS RSVP CONNECTION
 // ==========================================
 
 const rsvpLink = $("rsvpLink");
@@ -238,18 +240,13 @@ if (rsvpLink) {
     )
   ) {
 
-    // Connect Google Form.
     rsvpLink.href = GOOGLE_FORM_URL;
-
     rsvpLink.target = "_blank";
-
     rsvpLink.rel = "noopener noreferrer";
 
     if (rsvpHelp) {
-
       rsvpHelp.textContent =
         "Thank you for taking the time to respond. We can't wait to celebrate with you!";
-
     }
 
   } else {
@@ -270,7 +267,7 @@ if (rsvpLink) {
 
 
 // ==========================================
-// 6. SCROLL REVEAL ANIMATIONS
+// 5. SCROLL REVEAL ANIMATIONS
 // ==========================================
 
 const revealItems =
@@ -278,9 +275,7 @@ const revealItems =
 
 if (
   "IntersectionObserver" in window &&
-  !window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches
+  !prefersReducedMotion
 ) {
 
   const observer = new IntersectionObserver(
@@ -300,7 +295,8 @@ if (
 
     },
     {
-      threshold: 0.12
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
     }
   );
 
@@ -318,13 +314,31 @@ if (
 
 
 // ==========================================
-// 7. MOBILE NAVIGATION
+// 6. MOBILE NAVIGATION
 // ==========================================
 
 const menuButton = $("menuBtn");
 const nav = $("nav");
 
 if (menuButton && nav) {
+
+  function closeMenu() {
+
+    nav.classList.remove("open");
+
+    menuButton.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    menuButton.setAttribute(
+      "aria-label",
+      "Open navigation"
+    );
+
+    menuButton.textContent = "☰";
+
+  }
 
   menuButton.addEventListener("click", () => {
 
@@ -350,23 +364,31 @@ if (menuButton && nav) {
 
   nav.querySelectorAll("a").forEach((link) => {
 
-    link.addEventListener("click", () => {
+    link.addEventListener("click", closeMenu);
 
-      nav.classList.remove("open");
+  });
 
-      menuButton.setAttribute(
-        "aria-expanded",
-        "false"
-      );
+  // Close menu when clicking outside
+  document.addEventListener("click", (event) => {
 
-      menuButton.setAttribute(
-        "aria-label",
-        "Open navigation"
-      );
+    if (
+      nav.classList.contains("open") &&
+      !nav.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) {
 
-      menuButton.textContent = "☰";
+      closeMenu();
 
-    });
+    }
+
+  });
+
+  // Close menu when pressing Escape
+  document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+      closeMenu();
+    }
 
   });
 

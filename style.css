@@ -517,3 +517,23 @@ footer { display: flex; justify-content: space-between; padding: 24px 6vw; color
     margin-left: 0;
   }
 }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.brand-logo {
+  display: block;
+  width: 105px;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .brand-logo {
+    width: 95px;
+  }
+}
+
