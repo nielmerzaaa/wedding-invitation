@@ -947,3 +947,103 @@ footer { display: flex; justify-content: space-between; padding: 24px 6vw; color
     animation: none;
   }
 }
+
+/* ==========================================
+   GUEST WALL — EXPANDABLE MESSAGES
+========================================== */
+
+.guest-message-card {
+  height: 185px;
+  min-height: 185px;
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+
+/* Message wrapper */
+.guest-message-wrapper {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 8px;
+  text-align: center;
+}
+
+/* Collapsed message */
+.guest-message-text {
+  width: 100%;
+  margin: 0;
+  color: #66584d;
+  font: 12px/1.7 var(--sans);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Expanded message */
+.guest-message-text.expanded {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+/* Read more button */
+.guest-read-more {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border: none;
+  background: transparent;
+  color: #a88b70;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guest-read-more:hover {
+  color: #80634c;
+}
+
+/* Expanded card grows naturally */
+.guest-message-card:has(.guest-message-text.expanded) {
+  height: auto;
+  min-height: 185px;
+  overflow: visible;
+}
+
+/* Keep attendance below the complete message */
+.guest-message-card .guest-attendance {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+
+  .guest-message-card {
+    height: 175px;
+    min-height: 175px;
+  }
+
+  .guest-message-card:has(.guest-message-text.expanded) {
+    height: auto;
+    min-height: 175px;
+  }
+
+  .guest-message-wrapper {
+    margin-top: 10px;
+  }
+
+  .guest-message-text {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+}

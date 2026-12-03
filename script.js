@@ -226,19 +226,24 @@ if (music && soundButton) {
    WEDDING RSVP AND PUBLIC GUEST WALL
 ========================================== */
 
-const GUESTBOOK_URL = "https://script.google.com/macros/s/AKfycbwTGaOYzROLGwXAGURYSQJLnEa_Do0eEXN9Cd8qNBEWoVbD6_ENa-Y4kPd7bxHtCy8qlw/exec";
+const GUESTBOOK_URL =
+  "https://script.google.com/macros/s/AKfycbwTGaOYzROLGwXAGURYSQJLnEa_Do0eEXN9Cd8qNBEWoVbD6_ENa-Y4kPd7bxHtCy8qlw/exec";
 
-const guestbookForm = document.getElementById("guestbookForm");
-const guestbookStatus = document.getElementById("guestbookStatus");
-const guestbookSubmit = document.getElementById("guestbookSubmit");
-const guestWallList = document.getElementById("guestWallList");
+const guestbookForm = $("guestbookForm");
+const guestbookStatus = $("guestbookStatus");
+const guestbookSubmit = $("guestbookSubmit");
+const guestWallList = $("guestWallList");
 
-// LOAD PUBLIC GUEST MESSAGES
+
+// ==========================================
+// LOAD GUEST WALL
+// ==========================================
+
 function loadGuestWall() {
 
-  if (!guestWallList || !GUESTBOOK_URL.startsWith("https://")) {
-    return;
-  }
+  if (!guestWallList) return;
+
+  guestWallList.replaceChildren();
 
   const script = document.createElement("script");
 
@@ -246,20 +251,34 @@ function loadGuestWall() {
 
     guestWallList.replaceChildren();
 
-    if (!data || !data.success || !data.guests.length) {
+    if (!data || !data.success || !Array.isArray(data.guests)) {
+      guestWallList.textContent =
+        "Unable to load messages. Please refresh the page.";
+      return;
+    }
+
+    const guests = data.guests.filter(guest =>
+      guest.attendance === "Attending" &&
+      String(guest.message || "").trim().length > 0
+    );
+
+    if (!guests.length) {
       const empty = document.createElement("p");
       empty.className = "guest-wall-loading";
       empty.textContent =
-          "Your loving messages will appear here. Be the first to share one! ♡";
+        "Be the first to leave a loving message for Reiniel & Janine. ♡";
+
       guestWallList.appendChild(empty);
       return;
     }
 
-    data.guests.forEach((guest) => {
+    guests.forEach((guest) => {
 
+      // MESSAGE CARD
       const card = document.createElement("article");
       card.className = "guest-message-card";
 
+      // CARD HEADER
       const top = document.createElement("div");
       top.className = "guest-message-top";
 
@@ -271,7 +290,7 @@ function loadGuestWall() {
       const nameBlock = document.createElement("div");
 
       const name = document.createElement("h3");
-      name.textContent = guest.name;
+      name.textContent = guest.name || "Guest";
 
       const date = document.createElement("small");
       date.textContent = guest.date || "";
@@ -285,18 +304,57 @@ function loadGuestWall() {
 
       top.append(avatar, nameBlock, heart);
 
+      // MESSAGE
+      const messageWrapper = document.createElement("div");
+      messageWrapper.className = "guest-message-wrapper";
+
       const message = document.createElement("p");
       message.className = "guest-message-text";
       message.textContent = guest.message;
 
+      messageWrapper.appendChild(message);
+
+      // READ MORE FOR LONG MESSAGES
+      if (guest.message.length > 110) {
+
+        const readMore = document.createElement("button");
+
+        readMore.type = "button";
+        readMore.className = "guest-read-more";
+        readMore.textContent = "Read more";
+
+        readMore.setAttribute("aria-expanded", "false");
+
+        readMore.addEventListener("click", () => {
+
+          const expanded =
+            message.classList.toggle("expanded");
+
+          card.classList.toggle("message-expanded", expanded);
+
+          readMore.textContent = expanded
+            ? "Read less"
+            : "Read more";
+
+          readMore.setAttribute(
+            "aria-expanded",
+            String(expanded)
+          );
+
+        });
+
+        messageWrapper.appendChild(readMore);
+      }
+
+      // ATTENDANCE
       const attendance = document.createElement("small");
       attendance.className = "guest-attendance";
-      attendance.textContent =
-        guest.attendance === "Attending"
-          ? "Joyfully accepts"
-          : "Sending love from afar";
+      attendance.textContent = "Joyfully accepts";
 
-      card.append(top, message, attendance);
+      // ADD ALL ELEMENTS TO CARD
+      card.append(top, messageWrapper, attendance);
+
+      // IMPORTANT: ADD CARD TO GUEST WALL
       guestWallList.appendChild(card);
 
     });
@@ -304,8 +362,12 @@ function loadGuestWall() {
   };
 
   script.onerror = function() {
+
     guestWallList.textContent =
       "We couldn't load the guest messages. Please refresh the page.";
+
+    script.remove();
+
   };
 
   script.src =
@@ -321,33 +383,43 @@ function loadGuestWall() {
 
 }
 
+
+// ==========================================
 // SUBMIT RSVP
+// ==========================================
+
 if (guestbookForm) {
 
   guestbookForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    if (!GUESTBOOK_URL.startsWith("https://")) {
+    const formData = new FormData(guestbookForm);
+
+    const name = String(
+      formData.get("name") || ""
+    ).trim();
+
+    const attendance = String(
+      formData.get("attendance") || ""
+    ).trim();
+
+    const message = String(
+      formData.get("message") || ""
+    ).trim();
+
+    // Name and attendance are required.
+    // Message is optional.
+    if (!name || !attendance) {
+
       guestbookStatus.textContent =
-        "The guestbook connection is not configured yet.";
+        "Please enter your name and select your attendance.";
+
       return;
     }
 
-    const formData = new FormData(guestbookForm);
-
-    const name = String(formData.get("name") || "").trim();
-    const attendance = String(formData.get("attendance") || "");
-    const message = String(formData.get("message") || "").trim();
-
-  if (!name || !attendance) {
-  guestbookStatus.textContent =
-    "Please enter your name and select your attendance.";
-  return;
-}
-
     guestbookSubmit.disabled = true;
-    guestbookSubmit.textContent = "SENDING YOUR MESSAGE...";
+    guestbookSubmit.textContent = "SENDING YOUR RSVP...";
 
     guestbookStatus.textContent = "";
 
@@ -366,23 +438,24 @@ if (guestbookForm) {
       });
 
       guestbookStatus.textContent =
-        "Thank you! Your RSVP and message have been submitted. ♡";
+        "Thank you! Your RSVP has been submitted. ♡";
 
       guestbookForm.reset();
 
-      // Refresh the guest wall after the submission
-      window.setTimeout(loadGuestWall, 1800);
+      // Refresh the Guest Wall after submission.
+      window.setTimeout(loadGuestWall, 2500);
 
     } catch (error) {
 
       guestbookStatus.textContent =
-        "Something went wrong. Please try submitting again.";
+        "Something went wrong. Please try again.";
 
-      console.error("Guestbook submission error:", error);
+      console.error("RSVP submission error:", error);
 
     } finally {
 
       guestbookSubmit.disabled = false;
+
       guestbookSubmit.innerHTML =
         'SUBMIT MY RSVP <span aria-hidden="true">→</span>';
 
@@ -392,7 +465,10 @@ if (guestbookForm) {
 
 }
 
+
+// INITIALIZE GUEST WALL
 loadGuestWall();
+
 
 
 // ==========================================
