@@ -4,9 +4,6 @@
    December 18, 2026
 ========================================== */
 
-// GOOGLE FORM RSVP LINK
-const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSf6QnHOtj4JjtXvdnh-CreqM_2uf4KHf9JktUlK9IPTTTePFg/viewform?usp=dialog";
 
 // WEDDING DATE
 const weddingDate = new Date(2026, 11, 18, 0, 0, 0);
@@ -224,46 +221,178 @@ if (music && soundButton) {
 }
 
 
-// ==========================================
-// 4. GOOGLE FORMS RSVP CONNECTION
-// ==========================================
 
-const rsvpLink = $("rsvpLink");
-const rsvpHelp = $("rsvpHelp");
+/* ==========================================
+   WEDDING RSVP AND PUBLIC GUEST WALL
+========================================== */
 
-if (rsvpLink) {
+const GUESTBOOK_URL = "https://script.google.com/macros/s/AKfycbwTGaOYzROLGwXAGURYSQJLnEa_Do0eEXN9Cd8qNBEWoVbD6_ENa-Y4kPd7bxHtCy8qlw/exec";
 
-  if (
-    GOOGLE_FORM_URL &&
-    GOOGLE_FORM_URL.startsWith(
-      "https://docs.google.com/forms/"
-    )
-  ) {
+const guestbookForm = document.getElementById("guestbookForm");
+const guestbookStatus = document.getElementById("guestbookStatus");
+const guestbookSubmit = document.getElementById("guestbookSubmit");
+const guestWallList = document.getElementById("guestWallList");
 
-    rsvpLink.href = GOOGLE_FORM_URL;
-    rsvpLink.target = "_blank";
-    rsvpLink.rel = "noopener noreferrer";
+// LOAD PUBLIC GUEST MESSAGES
+function loadGuestWall() {
 
-    if (rsvpHelp) {
-      rsvpHelp.textContent =
-        "Thank you for taking the time to respond. We can't wait to celebrate with you!";
+  if (!guestWallList || !GUESTBOOK_URL.startsWith("https://")) {
+    return;
+  }
+
+  const script = document.createElement("script");
+
+  window.renderWeddingGuestWall = function(data) {
+
+    guestWallList.replaceChildren();
+
+    if (!data || !data.success || !data.guests.length) {
+      const empty = document.createElement("p");
+      empty.className = "guest-wall-loading";
+      empty.textContent =
+          "Your loving messages will appear here. Be the first to share one! ♡";
+      guestWallList.appendChild(empty);
+      return;
     }
 
-  } else {
+    data.guests.forEach((guest) => {
 
-    rsvpLink.addEventListener("click", (event) => {
+      const card = document.createElement("article");
+      card.className = "guest-message-card";
 
-      event.preventDefault();
+      const top = document.createElement("div");
+      top.className = "guest-message-top";
 
-      alert(
-        "The wedding RSVP form link will be available soon."
-      );
+      const avatar = document.createElement("div");
+      avatar.className = "guest-avatar";
+      avatar.textContent =
+        (guest.name || "?").trim().charAt(0).toUpperCase();
+
+      const nameBlock = document.createElement("div");
+
+      const name = document.createElement("h3");
+      name.textContent = guest.name;
+
+      const date = document.createElement("small");
+      date.textContent = guest.date || "";
+
+      nameBlock.append(name, date);
+
+      const heart = document.createElement("span");
+      heart.className = "guest-heart";
+      heart.textContent = "♡";
+      heart.setAttribute("aria-hidden", "true");
+
+      top.append(avatar, nameBlock, heart);
+
+      const message = document.createElement("p");
+      message.className = "guest-message-text";
+      message.textContent = guest.message;
+
+      const attendance = document.createElement("small");
+      attendance.className = "guest-attendance";
+      attendance.textContent =
+        guest.attendance === "Attending"
+          ? "Joyfully accepts"
+          : "Sending love from afar";
+
+      card.append(top, message, attendance);
+      guestWallList.appendChild(card);
 
     });
 
-  }
+  };
+
+  script.onerror = function() {
+    guestWallList.textContent =
+      "We couldn't load the guest messages. Please refresh the page.";
+  };
+
+  script.src =
+    GUESTBOOK_URL +
+    "?callback=renderWeddingGuestWall&t=" +
+    Date.now();
+
+  document.body.appendChild(script);
+
+  script.onload = function() {
+    script.remove();
+  };
 
 }
+
+// SUBMIT RSVP
+if (guestbookForm) {
+
+  guestbookForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!GUESTBOOK_URL.startsWith("https://")) {
+      guestbookStatus.textContent =
+        "The guestbook connection is not configured yet.";
+      return;
+    }
+
+    const formData = new FormData(guestbookForm);
+
+    const name = String(formData.get("name") || "").trim();
+    const attendance = String(formData.get("attendance") || "");
+    const message = String(formData.get("message") || "").trim();
+
+  if (!name || !attendance) {
+  guestbookStatus.textContent =
+    "Please enter your name and select your attendance.";
+  return;
+}
+
+    guestbookSubmit.disabled = true;
+    guestbookSubmit.textContent = "SENDING YOUR MESSAGE...";
+
+    guestbookStatus.textContent = "";
+
+    const payload = new URLSearchParams({
+      name,
+      attendance,
+      message
+    });
+
+    try {
+
+      await fetch(GUESTBOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload
+      });
+
+      guestbookStatus.textContent =
+        "Thank you! Your RSVP and message have been submitted. ♡";
+
+      guestbookForm.reset();
+
+      // Refresh the guest wall after the submission
+      window.setTimeout(loadGuestWall, 1800);
+
+    } catch (error) {
+
+      guestbookStatus.textContent =
+        "Something went wrong. Please try submitting again.";
+
+      console.error("Guestbook submission error:", error);
+
+    } finally {
+
+      guestbookSubmit.disabled = false;
+      guestbookSubmit.innerHTML =
+        'SUBMIT MY RSVP <span aria-hidden="true">→</span>';
+
+    }
+
+  });
+
+}
+
+loadGuestWall();
 
 
 // ==========================================
