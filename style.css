@@ -1047,3 +1047,11 @@ footer { display: flex; justify-content: space-between; padding: 24px 6vw; color
   }
 
 }
+.guest-date {
+  display: block;
+  margin-top: 5px;
+  color: #a09284;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}

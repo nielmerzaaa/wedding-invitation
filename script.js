@@ -227,7 +227,7 @@ if (music && soundButton) {
 ========================================== */
 
 const GUESTBOOK_URL =
-  "https://script.google.com/macros/s/AKfycbwTGaOYzROLGwXAGURYSQJLnEa_Do0eEXN9Cd8qNBEWoVbD6_ENa-Y4kPd7bxHtCy8qlw/exec";
+  "https://script.google.com/macros/s/AKfycbzZfBo-OVfdL7UFW7fpdCqqGI_CIpGy42mOnCWdlZQu6cwJqIWEmrKgrZSbu5__GryQKQ/exec";
 
 const guestbookForm = $("guestbookForm");
 const guestbookStatus = $("guestbookStatus");
@@ -292,8 +292,9 @@ function loadGuestWall() {
       const name = document.createElement("h3");
       name.textContent = guest.name || "Guest";
 
-      const date = document.createElement("small");
-      date.textContent = guest.date || "";
+   const date = document.createElement("small");
+date.className = "guest-date";
+date.textContent = formatGuestDate(guest.date);
 
       nameBlock.append(name, date);
 
@@ -465,6 +466,25 @@ if (guestbookForm) {
 
 }
 
+
+function formatGuestDate(dateValue) {
+
+  if (!dateValue) return "";
+
+  const parsedDate = new Date(dateValue);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return String(dateValue);
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).format(parsedDate);
+
+}
 
 // INITIALIZE GUEST WALL
 loadGuestWall();
