@@ -1,831 +1,244 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="theme-color" content="#f7f3ed">
-  <meta name="description" content="Join Reiniel and Janine as they celebrate their wedding on December 18, 2026 in Subic Bay.">
-
-  <meta property="og:title" content="Reiniel & Janine | Wedding Invitation">
-  <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on December 18, 2026.">
+  <meta name="description" content="Join Reiniel and Janine as they celebrate their wedding on January 20, 2027 in Subic Bay.">
+  <meta property="og:title" content="Reiniel &amp; Janine | Wedding Invitation">
+  <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on January 20, 2027.">
   <meta property="og:type" content="website">
-
-  <title>Reiniel & Janine | December 18, 2026</title>
-
-  <!-- GOOGLE FONTS -->
-  
-<link rel="icon" type="image/svg+xml" href="assets/images/rj-logo.svg">
+  <title>Reiniel &amp; Janine | January 20, 2027</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/rj-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <!-- MAIN STYLESHEET -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- JAVASCRIPT -->
   <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to invitation</a>
 
-  <!-- ACCESSIBILITY -->
-  <a class="skip-link" href="#main">
-    Skip to invitation
-  </a>
-
-
-  <!-- =====================================
-       1. OPENING WEDDING INVITATION
-  ====================================== -->
-
-  <section
-    class="invitation-gate"
-    id="invitationGate"
-    aria-label="Opening wedding invitation"
-  >
-
+  <section class="invitation-gate" id="invitationGate" aria-label="Opening wedding invitation">
     <div class="gate-inner">
-
-      <p class="eyebrow">
-        A SPECIAL INVITATION FOR YOU
-      </p>
-
-      <button
-        class="envelope"
-        id="openInvitation"
-        type="button"
-        aria-label="Open the wedding invitation"
-      >
-
+      <p class="eyebrow">A SPECIAL INVITATION FOR YOU</p>
+      <button class="envelope" id="openInvitation" type="button" aria-label="Open the wedding invitation">
         <span class="envelope-back"></span>
-
         <span class="letter">
-
-          <small>
-            TOGETHER WITH OUR FAMILIES
-          </small>
-
-          <strong>
-            Reiniel <i>&amp;</i> Janine
-          </strong>
-
-          <small>
-            REQUEST THE HONOUR OF YOUR PRESENCE
-          </small>
-
+          <small>TOGETHER WITH OUR FAMILIES</small>
+          <strong>Reiniel <i>&amp;</i> Janine</strong>
+          <small>REQUEST THE HONOUR OF YOUR PRESENCE</small>
         </span>
-
         <span class="envelope-front"></span>
-
         <span class="envelope-flap"></span>
-
-        <span class="wax-seal">
-          R <i>&amp;</i> J
-        </span>
-
+        <span class="wax-seal">R <i>&amp;</i> J</span>
       </button>
-
-      <p class="gate-hint" id="invitationHint">
-        TAP THE ENVELOPE TO OPEN
-      </p>
-
-
-
+      <p class="gate-hint" id="invitationHint">TAP THE ENVELOPE TO OPEN</p>
+      <p class="gate-date">20 JANUARY 2027 <span>·</span> SUBIC BAY</p>
+    </div>
   </section>
 
-
-
-  <!-- =====================================
-       2. WEBSITE HEADER AND NAVIGATION
-  ====================================== -->
-
   <header class="site-header" id="siteHeader">
-
-<a
-  class="brand"
-  href="#home"
-  aria-label="Reiniel and Janine home"
->
-  <svg
-    class="brand-logo"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 65"
-    role="img"
-    aria-label="R and J"
-  >
-    <text x="3" y="49"
-          font-family="Georgia, serif"
-          font-size="48"
-          fill="#382b23">R</text>
-
-    <text x="40" y="49"
-          font-family="Georgia, serif"
-          font-size="35"
-          font-style="italic"
-          fill="#a88b70">&amp;</text>
-
-    <text x="68" y="49"
-          font-family="Georgia, serif"
-          font-size="48"
-          fill="#382b23">J</text>
-  </svg>
-</a>
-
-
-    <button
-      class="menu-toggle"
-      id="menuBtn"
-      type="button"
-      aria-expanded="false"
-      aria-controls="nav"
-      aria-label="Open navigation"
-    >
-      ☰
-    </button>
-
-
-    <nav
-      class="site-nav"
-      id="nav"
-      aria-label="Main navigation"
-    >
-
-      <a href="#story">OUR STORY</a>
-
-      <a href="#details">THE DAY</a>
-
-      <a href="#gallery">GALLERY</a>
-
-      <a href="#dresscode">DRESS CODE</a>
-      
-      <a href="#giftguide">GIFT GUIDE</a>
-
-      <a href="#rsvp">RSVP</a>
-
+    <a class="brand" href="#home" aria-label="Reiniel and Janine home">
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 72" role="img" aria-label="R and J">
+        <text x="3" y="53" font-family="Georgia,serif" font-size="52" fill="#382b23">R</text>
+        <text x="49" y="49" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#a88b70">&amp;</text>
+        <text x="82" y="53" font-family="Georgia,serif" font-size="52" fill="#382b23">J</text>
+      </svg>
+    </a>
+    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation">☰</button>
+    <nav class="site-nav" id="nav" aria-label="Main navigation">
+      <a href="#story">OUR STORY</a><a href="#details">THE DAY</a><a href="#gallery">GALLERY</a>
+      <a href="#dresscode">DRESS CODE</a><a href="#giftguide">GIFT GUIDE</a><a href="#location">VENUE</a><a href="#rsvp">RSVP</a>
     </nav>
-
-
-    <!-- MUSIC CONTROL -->
-
-    <button
-      class="sound-toggle"
-      id="sound"
-      type="button"
-      aria-label="Turn background music on"
-      aria-pressed="false"
-    >
-      ♫ <span>SOUND OFF</span>
-    </button>
-
+    <button class="sound-toggle" id="sound" type="button" aria-label="Turn background music on" aria-pressed="false">♫ <span>SOUND OFF</span></button>
   </header>
 
-
-
-  <!-- =====================================
-       3. MAIN WEBSITE CONTENT
-  ====================================== -->
-
   <main id="main">
-
-
-    <!-- HERO SECTION -->
-
     <section class="hero" id="home">
-
-      <div
-        class="hero-image"
-        role="img"
-        aria-label="Wedding photograph of Reiniel and Janine"
-      ></div>
-
+      <div class="hero-image" role="img" aria-label="Wedding photograph of Reiniel and Janine"></div>
       <div class="hero-overlay"></div>
-
-
       <div class="hero-content reveal">
-
-        <p class="eyebrow">
-          THE BEGINNING OF FOREVER
-        </p>
-
-        <h1>
-          Reiniel <i>&amp;</i><br>
-          Janine
-        </h1>
-
+        <p class="eyebrow">THE BEGINNING OF FOREVER</p>
+        <h1>Reiniel <i>&amp;</i><br>Janine</h1>
         <span class="fine-rule"></span>
-
-        <p class="hero-date">
-          18 DECEMBER 2026
-          <b>·</b>
-          SUBIC BAY
-        </p>
-
-        <a class="text-link" href="#invitation">
-          CELEBRATE WITH US
-          <span aria-hidden="true">↓</span>
-        </a>
-
+        <p class="hero-date">20 JANUARY 2027 <b>·</b> SUBIC BAY</p>
+        <a class="text-link" href="#invitation">CELEBRATE WITH US <span aria-hidden="true">↓</span></a>
       </div>
-
-      <span class="hero-side-note">
-        A DAY TO REMEMBER · 2026
-      </span>
-
+      <span class="hero-side-note">A DAY TO REMEMBER · 2027</span>
     </section>
 
-
-
-    <!-- =====================================
-         4. WEDDING INVITATION AND COUNTDOWN
-    ====================================== -->
-
-    <section
-      class="intro section"
-      id="invitation"
-    >
-
-      <p class="eyebrow">
-        WITH FULL HEARTS
-      </p>
-
-      <h2>
-        Two lives, one beautiful<br>
-        <i>journey.</i>
-      </h2>
-
-      <p class="body-copy">
-        Together with our families, we invite you
-        to share in the joy of our wedding celebration.
-      </p>
-
-
-      <div class="date-lock">
-
-        <span>FRIDAY</span>
-
-        <strong>18</strong>
-
-        <span>DECEMBER · 2026</span>
-
+    <section class="intro section" id="invitation">
+      <p class="eyebrow">WITH FULL HEARTS</p>
+      <h2>Two lives, one beautiful<br><i>journey.</i></h2>
+      <p class="body-copy">Together with our families, we invite you to share in the joy of our wedding celebration.</p>
+      <div class="date-lock"><span>WEDNESDAY</span><strong>20</strong><span>JANUARY · 2027</span></div>
+      <div class="countdown" aria-label="Countdown to our wedding">
+        <div><strong id="days">000</strong><small>DAYS</small></div>
+        <div><strong id="hours">00</strong><small>HOURS</small></div>
+        <div><strong id="minutes">00</strong><small>MINUTES</small></div>
+        <div><strong id="seconds">00</strong><small>SECONDS</small></div>
       </div>
-
-
-      <!-- LIVE COUNTDOWN -->
-
-      <div
-        class="countdown"
-        aria-label="Countdown to our wedding"
-      >
-
-        <div>
-          <strong id="days">000</strong>
-          <small>DAYS</small>
-        </div>
-
-        <div>
-          <strong id="hours">00</strong>
-          <small>HOURS</small>
-        </div>
-
-        <div>
-          <strong id="minutes">00</strong>
-          <small>MINUTES</small>
-        </div>
-
-        <div>
-          <strong id="seconds">00</strong>
-          <small>SECONDS</small>
-        </div>
-
-      </div>
-
-      <p
-        class="countdown-note"
-        id="countdownNote"
-        aria-live="polite"
-      >
-        COUNTING DOWN TO OUR BIG DAY
-      </p>
-
+      <p class="countdown-note" id="countdownNote" aria-live="polite">COUNTING DOWN TO OUR BIG DAY</p>
     </section>
 
-
-
-    <!-- =====================================
-         5. OUR LOVE STORY
-    ====================================== -->
-
-    <section
-      class="story section"
-      id="story"
-    >
-
-      <div
-        class="photo story-photo reveal"
-        role="img"
-        aria-label="A favourite photograph of the couple"
-      ></div>
-
-
+    <section class="story section" id="story">
+      <div class="photo story-photo reveal" role="img" aria-label="A favourite photograph of the couple"></div>
       <div class="story-copy reveal">
-
-        <p class="eyebrow">
-          A LITTLE ABOUT US
-        </p>
-
-        <h2>
-          Our story,
-          <i>our forever.</i>
-        </h2>
-
-        <p class="body-copy">
-          Every love story is special, and ours has
-          brought us to this beautiful moment.
-
-          We are grateful for the people who have
-          been part of our journey and cannot wait
-          to celebrate the next chapter with you.
-        </p>
-
-        <span class="signature">
-          Reiniel &amp; Janine
-        </span>
-
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>Our story,<br><i>our forever.</i></h2>
+        <p class="body-copy">Every love story is special, and ours has brought us to this beautiful moment. We are grateful for the people who have been part of our journey and cannot wait to celebrate the next chapter with you.</p>
+        <span class="signature">Reiniel &amp; Janine</span>
       </div>
-
     </section>
 
-
-
-    <!-- =====================================
-         6. WEDDING DAY DETAILS
-    ====================================== -->
-
-    <section
-      class="details section"
-      id="details"
-    >
-
+    <section class="details section" id="details">
       <div class="section-heading reveal">
-
-        <p class="eyebrow">
-          SAVE THE DATE
-        </p>
-
-        <h2>
-          The wedding <i>day.</i>
-        </h2>
-
-        <p class="body-copy">
-          We would be honoured to have you with us.
-        </p>
-
+        <p class="eyebrow">SAVE THE DATE</p><h2>The wedding <i>day.</i></h2>
+        <p class="body-copy">We would be honoured to have you with us.</p>
       </div>
-
-
       <div class="detail-grid">
-
-
-        <!-- CEREMONY -->
-
-        <article>
-
-          <span class="detail-number">
-            01 · THE CELEBRATION
-          </span>
-
-          <h3>Ceremony</h3>
-
-          <p>
-            VENUE TO BE CONFIRMED<br>
-            SUBIC BAY
-          </p>
-
-          <small>
-            Time and exact venue to be announced.
-          </small>
-
-        </article>
-
-
-        <!-- RECEPTION -->
-
-        <article>
-
-          <span class="detail-number">
-            02 · LET'S CELEBRATE
-          </span>
-
-          <h3>Reception</h3>
-
-          <p>
-            VENUE TO BE CONFIRMED<br>
-            SUBIC BAY
-          </p>
-
-          <small>
-            Time and exact venue to be announced.
-          </small>
-
-        </article>
-
-
+        <article><span class="detail-number">01 · THE CELEBRATION</span><h3>Ceremony</h3><p>20 JANUARY 2027<br>SUBIC BAY</p><small>Kindly refer to your invitation for the ceremony schedule.</small></article>
+        <article><span class="detail-number">02 · LET'S CELEBRATE</span><h3>Reception</h3><p>ROYALE PARK SUBIC<br>SUBIC BAY FREEPORT ZONE</p><small>We look forward to celebrating with you.</small></article>
       </div>
-
     </section>
 
-
-
-    <!-- =====================================
-         7. PHOTO GALLERY
-    ====================================== -->
-
-    <section
-      class="gallery section"
-      id="gallery"
-    >
-
-      <p class="eyebrow">
-        MOMENTS WE CHERISH
-      </p>
-
-      <h2>
-        Captured <i>in love.</i>
-      </h2>
-
-
-      <div class="gallery-grid">
-
-        <div
-          class="photo gallery-one reveal"
-          role="img"
-          aria-label="Couple photograph one"
-        ></div>
-
-        <div
-          class="photo gallery-two reveal"
-          role="img"
-          aria-label="Couple photograph two"
-        ></div>
-
-        <div
-          class="photo gallery-three reveal"
-          role="img"
-          aria-label="Couple photograph three"
-        ></div>
-
+    <section class="gallery section" id="gallery">
+      <div class="section-heading reveal">
+        <p class="eyebrow">MOMENTS WE CHERISH</p><h2>Captured <i>in love.</i></h2>
+        <p class="body-copy">A collection of beautiful moments and memories as we begin our forever.</p>
       </div>
+<div class="gallery-grid">
 
+    <!-- Large feature photo: upper left -->
+    <figure class="gallery-item gallery-feature reveal">
+        <img src="assets/images/17.jpg" alt="Couple photo 1" loading="lazy">
+    </figure>
 
-      <p class="signature">
-        A few favourite moments. More memories to come.
-      </p>
+    <figure class="gallery-item reveal">
+        <img src="assets/images/12.jpg" alt="Couple photo 2" loading="lazy">
+    </figure>
 
+    <figure class="gallery-item reveal">
+        <img src="assets/images/3.jpg" alt="Couple photo 3" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/4.jpg" alt="Couple photo 4" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/5.jpg" alt="Couple photo 5" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/21.jpg" alt="Couple photo 6" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/7.jpg" alt="Couple photo 7" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/14.jpg" alt="Couple photo 8" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/9.jpg" alt="Couple photo 9" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/13.jpg" alt="Couple photo 10" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/24.png" alt="Couple photo 11" loading="lazy">
+    </figure>
+
+    <!-- Second large feature photo: lower right -->
+    <figure class="gallery-item gallery-feature reveal">
+        <img src="assets/images/8.jpg" alt="Couple photo 12" loading="lazy">
+    </figure>
+
+    <!-- Two additional photos filling the bottom spaces -->
+    <figure class="gallery-item reveal">
+        <img src="assets/images/15.jpg" alt="Couple photo 13" loading="lazy">
+    </figure>
+
+    <figure class="gallery-item reveal">
+        <img src="assets/images/16.jpg" alt="Couple photo 14" loading="lazy">
+    </figure>
+
+</div>
+      <p class="signature">A few favourite moments. More memories to come.</p>
     </section>
 
-
-
-    <!-- =====================================
-         8. WEDDING DRESS CODE
-    ====================================== -->
-
-    <section
-      class="dress section"
-      id="dresscode"
-    >
-
-      <div
-        class="photo dress-photo reveal"
-        role="img"
-        aria-label="Wedding dress code inspiration"
-      ></div>
-
-
+    <section class="dress section" id="dresscode">
+      <div class="photo dress-photo reveal" role="img" aria-label="Wedding dress code inspiration"></div>
       <div class="dress-copy reveal">
-
-        <p class="eyebrow">
-          THE DRESS CODE
-        </p>
-
-        <h2>
-          Timeless &amp;
-          <i>elegant.</i>
-        </h2>
-
-        <p class="body-copy">
-          We invite our guests to wear formal attire
-          in a refined, neutral palette.
-        </p>
-
-
-        <div
-          class="swatches"
-          aria-label="Suggested palette: ivory, champagne, taupe and brown"
-        >
-
-          <span title="Ivory"></span>
-
-          <span title="Champagne"></span>
-
-          <span title="Taupe"></span>
-
-          <span title="Brown"></span>
-
-        </div>
-
-
-        <small class="subtle">
-          Final dress-code guidance will be shared
-          with your invitation.
-        </small>
-
+        <p class="eyebrow">THE DRESS CODE</p><h2>Timeless &amp;<br><i>elegant.</i></h2>
+        <p class="body-copy">We invite our guests to wear formal attire in a refined, neutral palette.</p>
+        <div class="swatches" aria-label="Suggested palette: ivory, champagne, taupe and brown"><span title="Ivory"></span><span title="Champagne"></span><span title="Taupe"></span><span title="Brown"></span></div>
+        <small class="subtle">Please avoid wearing white, which is reserved for the bride.</small>
       </div>
-
     </section>
 
-
-<!-- GIFT GUIDE -->
-<section id="giftguide" class="section gift-guide reveal">
-  <div class="gift-guide-content">
-
-    <p class="eyebrow">A LITTLE NOTE FROM THE COUPLE</p>
-
-    <h2>Gift Guide</h2>
-
-    <div class="gift-divider"></div>
-
-    <p class="gift-message">
-      Your prayers, love, laughter, and company are all we could ever ask for.
-      Nevertheless, if you wish to bless us with a gift,
-      a monetary contribution would be greatly appreciated
-      as we begin our journey together.
-    </p>
-
-    <p class="gift-signature">
-      With love and gratitude,<br>
-      <span>Reiniel &amp; Janine</span>
-    </p>
-
-  </div>
-</section>
-
-
-
-    <!-- =====================================
-         9. WEDDING LOCATION
-    ====================================== -->
-
-  
-<!-- VENUE DETAILS -->
-<section class="section location reveal" id="location">
-  <div class="venue-heading">
-    <p class="eyebrow">WHERE TO CELEBRATE WITH US</p>
-    <h2>Our Wedding Venue</h2>
-    <p class="venue-intro">
-      We look forward to celebrating this special day with you.
-    </p>
-  </div>
-
-  <div class="venue-card">
-    <div class="venue-info">
-      <p class="venue-label">THE CELEBRATION</p>
-      <h3>Royale Park Subic</h3>
-      <p class="venue-address">
-        R7HV+J23, Ground Floor, SBGP FSI Commercial Complex,
-        Subic Bay Freeport Zone, Zambales
-      </p>
-
-      <div class="venue-divider"></div>
-
-      <p class="venue-note">
-        Join us as we celebrate the beginning of our forever.
-        We can't wait to share this beautiful moment with you!
-      </p>
-
-      <a
-        class="button button-dark venue-directions"
-        href="https://www.google.com/maps/search/?api=1&query=Royale+Park+Subic%2C+R7HV%2BJ23%2C+Ground+Floor%2C+SBGP+FSI+Commercial+Complex%2C+Subic+Bay+Freeport+Zone%2C+Zambales"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Get Directions
-      </a>
-    </div>
-
-    <div class="venue-map">
-      <iframe
-        src="https://www.google.com/maps?q=Royale+Park+Subic%2C+R7HV%2BJ23%2C+Ground+Floor%2C+SBGP+FSI+Commercial+Complex%2C+Subic+Bay+Freeport+Zone%2C+Zambales&output=embed"
-        width="100%"
-        height="100%"
-        style="border:0;"
-        allowfullscreen
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Map to Royale Park Subic"
-      ></iframe>
-    </div>
-  </div>
-</section>
-
-
-    <!-- =====================================
-         10. WEDDING RSVP
-    ====================================== -->
-
-    
-<!-- WEDDING RSVP AND GUESTBOOK -->
-<section class="rsvp section" id="rsvp">
-
-  <div class="section-heading">
-    <p class="eyebrow">KINDLY RESPOND</p>
-    <h2>Will you join<br><i>our celebration?</i></h2>
-    <p class="body-copy">
-      Your presence would mean so much to us.
-      Please leave your response and a little message.
-    </p>
-  </div>
-
-  <div class="rsvp-panel">
-
-    <form id="guestbookForm" class="guestbook-form">
-
-      <label for="guestName">YOUR FULL NAME</label>
-      <input
-        type="text"
-        id="guestName"
-        name="name"
-        placeholder="Enter your full name"
-        maxlength="100"
-        required
-      >
-
-      <p class="form-label">WILL YOU BE JOINING US?</p>
-
-      <div class="attendance-options">
-
-        <label class="attendance-option">
-          <input
-            type="radio"
-            name="attendance"
-            value="Attending"
-            required
-          >
-          <span class="attendance-card">
-            <span class="attendance-icon">♡</span>
-            <strong>Joyfully Accepts</strong>
-            <small>We'll be there!</small>
-          </span>
-        </label>
-
-        <label class="attendance-option">
-          <input
-            type="radio"
-            name="attendance"
-            value="Not Attending"
-            required
-          >
-          <span class="attendance-card">
-            <span class="attendance-icon">♡</span>
-            <strong>Regretfully Declines</strong>
-            <small>Sending our love!</small>
-          </span>
-        </label>
-
+    <section id="giftguide" class="section gift-guide">
+      <div class="gift-guide-content reveal">
+        <p class="eyebrow">A LITTLE NOTE FROM THE COUPLE</p><h2>Gift <i>Guide.</i></h2><div class="gift-divider"></div>
+        <p class="gift-message">Your prayers, love, laughter, and company are all we could ever ask for. Nevertheless, if you wish to bless us with a gift, a monetary contribution would be greatly appreciated as we begin our journey together.</p>
+        <p class="gift-signature">With love and gratitude,<br><span>Reiniel &amp; Janine</span></p>
       </div>
+    </section>
 
-      <label for="guestMessage">
-        A MESSAGE FOR REINIEL &amp; JANINE
-      </label>
+    <section class="section location" id="location">
+      <div class="venue-heading reveal"><p class="eyebrow">WHERE TO CELEBRATE WITH US</p><h2>Our Wedding <i>Venue.</i></h2><p class="venue-intro">We look forward to celebrating this special day with you.</p></div>
+      <div class="venue-card reveal">
+        <div class="venue-info">
+          <p class="venue-label">THE CELEBRATION</p><h3>Royale Park Subic</h3>
+          <p class="venue-address">R7HV+J23, Ground Floor, SBGP FSI Commercial Complex, Subic Bay Freeport Zone, Zambales, Philippines</p>
+          <div class="venue-divider"></div>
+          <p class="venue-note">Join us as we celebrate the beginning of our forever. We can't wait to share this beautiful moment with you!</p>
+          <a class="button button-dark venue-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Royale+Park+Subic%2C+R7HV%2BJ23%2C+Ground+Floor%2C+SBGP+FSI+Commercial+Complex%2C+Subic+Bay+Freeport+Zone%2C+Zambales" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="venue-map"><iframe src="https://www.google.com/maps?q=Royale+Park+Subic%2C+R7HV%2BJ23%2C+Ground+Floor%2C+SBGP+FSI+Commercial+Complex%2C+Subic+Bay+Freeport+Zone%2C+Zambales&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Royale Park Subic" allowfullscreen></iframe></div>
+      </div>
+    </section>
 
-      <textarea
-        id="guestMessage"
-        name="message"
-        placeholder="Share your wishes, greetings, and love for the couple..."
-        maxlength="1000"
-        rows="5"
-      ></textarea>
-
-      <p class="form-note">
-        Your message will appear on our public Wedding Guest Wall.
-      </p>
-
-      <button
-        type="submit"
-        class="button button-dark guestbook-submit"
-        id="guestbookSubmit"
-      >
-        SUBMIT MY RSVP
-        <span aria-hidden="true">→</span>
-      </button>
-
-      <p
-        id="guestbookStatus"
-        class="guestbook-status"
-        role="status"
-        aria-live="polite"
-      ></p>
-
-    </form>
-
-  </div>
-
-  <!-- PUBLIC GUEST WALL -->
-  <div class="guest-wall" id="guestWall">
-
-    <div class="guest-wall-heading">
-      <p class="eyebrow">WORDS FROM OUR LOVED ONES</p>
-      <h2>The Guest <i>Wall.</i></h2>
-      <p class="body-copy">
-        Every message is a beautiful part of our story.
-        Thank you for sharing your love with us.
-      </p>
-    </div>
-
-    <div
-      class="guest-wall-list"
-      id="guestWallList"
-      aria-live="polite"
-    >
-      <p class="guest-wall-loading">
-        Loading messages from our loved ones...
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-
-
-
-    <!-- =====================================
-         11. CLOSING MESSAGE
-    ====================================== -->
+    <section class="rsvp section" id="rsvp">
+      <div class="section-heading">
+        <p class="eyebrow">KINDLY RESPOND</p><h2>Will you join<br><i>our celebration?</i></h2>
+        <p class="body-copy">Your presence would mean so much to us. Please leave your response and, if you wish, a little message.</p>
+      </div>
+      <div class="rsvp-panel">
+        <form id="guestbookForm" class="guestbook-form">
+          <label for="guestName">YOUR FULL NAME</label>
+          <input type="text" id="guestName" name="name" placeholder="Enter your full name" maxlength="100" autocomplete="name" required>
+          <p class="form-label">WILL YOU BE JOINING US?</p>
+          <div class="attendance-options">
+            <label class="attendance-option"><input type="radio" name="attendance" value="Attending" required><span class="attendance-card"><span class="attendance-icon">♡</span><strong>Joyfully Accepts</strong><small>We'll be there!</small></span></label>
+            <label class="attendance-option"><input type="radio" name="attendance" value="Not Attending" required><span class="attendance-card"><span class="attendance-icon">♡</span><strong>Regretfully Declines</strong><small>Sending our love!</small></span></label>
+          </div>
+          <label for="guestMessage">A MESSAGE FOR REINIEL &amp; JANINE <span class="optional">(OPTIONAL)</span></label>
+          <textarea id="guestMessage" name="message" placeholder="Share your wishes, greetings, and love for the couple..." maxlength="1000" rows="4"></textarea>
+          <p class="form-note">Messages from guests who joyfully accept will appear on our public Wedding Guest Wall. Messages are optional.</p>
+          <button type="submit" class="button button-light guestbook-submit" id="guestbookSubmit">SUBMIT MY RSVP <span aria-hidden="true">→</span></button>
+          <p id="guestbookStatus" class="guestbook-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="guest-wall" id="guestWall">
+        <div class="guest-wall-heading"><p class="eyebrow">WORDS FROM OUR LOVED ONES</p><h2>The Guest <i>Wall.</i></h2><p class="body-copy">Every message is a beautiful part of our story. Thank you for sharing your love with us.</p></div>
+        <div class="guest-wall-list" id="guestWallList" aria-live="polite"><p class="guest-wall-loading">Loading messages from our loved ones...</p></div>
+      </div>
+    </section>
 
     <section class="closing section">
-
-      <p class="eyebrow">
-        WITH LOVE AND GRATITUDE
-      </p>
-
-      <h2>
-        We can't wait<br>
-        <i>to see you.</i>
-      </h2>
-
-      <p class="signature">
-        Reiniel &amp; Janine
-      </p>
-
-      <small>
-        18 · 12 · 2026
-      </small>
-
+      <p class="eyebrow">WITH LOVE AND GRATITUDE</p><h2>We can't wait<br><i>to see you.</i></h2>
+      <p class="signature">Reiniel &amp; Janine </p><br><small>01 · 20 · 2027</small>
     </section>
-
-
   </main>
 
-
-
-  <!-- =====================================
-       12. WEBSITE FOOTER
-  ====================================== -->
-
-  <footer>
-
-    <span>
-      MADE WITH LOVE
-    </span>
-
-    <span>
-      R &amp; J · 2026
-    </span>
-
-  </footer>
-
-
-
-  <!-- =====================================
-       13. BACKGROUND MUSIC
-  ====================================== -->
-
-  <audio
-    id="music"
-    loop
-    preload="none"
-  >
-
-    <source
-      src="assets/music/wedding-song.mp3"
-      type="audio/mpeg"
-    >
-
-  </audio>
-
-
+  <footer><span>MADE WITH LOVE</span><span>R &amp; J · 2027</span></footer>
+  <audio id="music" loop preload="none"><source src="assets/music/wedding-song.mp3" type="audio/mpeg"></audio>
 </body>
 </html>
