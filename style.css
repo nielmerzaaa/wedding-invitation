@@ -383,14 +383,116 @@ body.site-entered .site-header, body.site-entered main, body.site-entered footer
 }
 
 /* Day details */
-.details { text-align: center; background: var(--cream); }
-.detail-grid { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: 52px auto 0; border: 1px solid #cdbba5; }
-.detail-grid article { min-height: 270px; padding: 48px 24px; }
-.detail-grid article + article { border-left: 1px solid #cdbba5; }
-.detail-number { color: var(--taupe); font-size: 8px; letter-spacing: 1.8px; }
-.detail-grid h3 { margin: 18px; font: 400 40px var(--serif); }
-.detail-grid p { font-size: 10px; letter-spacing: 1.5px; line-height: 2; }
-.detail-grid small, .subtle { color: #8b7d70; font-size: 10px; line-height: 1.7; }
+
+/* WEDDING RECEPTION & CELEBRATION */
+
+.details {
+  text-align: center;
+  background: var(--cream);
+}
+
+.details .section-heading {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.detail-grid {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  margin: 48px auto 0;
+  border: 1px solid #cdbba5;
+}
+
+.detail-grid .reception-card {
+  min-height: 0;
+  padding: 65px 45px;
+  text-align: center;
+}
+
+.reception-card .detail-number {
+  color: var(--taupe);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.reception-card h3 {
+  margin: 24px 0;
+  font: 400 clamp(44px, 6vw, 65px) var(--serif);
+  color: var(--dark);
+}
+
+.reception-divider {
+  width: 65px;
+  height: 1px;
+  margin: 28px auto;
+  background: var(--taupe);
+}
+
+.reception-date {
+  color: var(--brown);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+.reception-card h4 {
+  margin: 25px 0 12px;
+  color: var(--dark);
+  font: 400 32px var(--serif);
+}
+
+.reception-address {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+.reception-message {
+  max-width: 420px;
+  margin: 32px auto 0;
+  color: var(--taupe);
+  font: italic 21px/1.4 var(--serif);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .detail-grid {
+    margin-top: 32px;
+  }
+
+  .detail-grid .reception-card {
+    padding: 45px 20px;
+  }
+
+  .reception-card h3 {
+    font-size: 43px;
+  }
+
+  .reception-card h4 {
+    font-size: 27px;
+  }
+
+  .reception-address {
+    font-size: 11px;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .reception-message {
+    font-size: 19px;
+  }
+}
+
+.reception-time {
+  margin: 12px 0 25px;
+  color: var(--brown);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
 
 /* Gallery */
 .gallery {
