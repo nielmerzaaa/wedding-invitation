@@ -304,7 +304,7 @@ body.site-entered .site-header, body.site-entered main, body.site-entered footer
     min-height: 600px;
     aspect-ratio: 3 / 4;
 
-    background-image: url("assets/images/main2.3.png");
+    background-image: url("assets/images/main2.3.webp");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -568,7 +568,7 @@ body.site-entered .site-header, body.site-entered main, body.site-entered footer
 .gallery-item:nth-child(n+13) { grid-row: auto; }
 
 /* Dress code and gift */
-.dress-photo { min-height: 470px; background-image: url("assets/images/main1.jpg"); background-size: cover; background-position: 100% center; }
+.dress-photo { min-height: 470px; background-image: url("assets/images/main1.webp"); background-size: cover; background-position: 100% center; }
 .swatches { display: flex; gap: 12px; margin: 26px 0; }
 .swatches span { width: 34px; height: 34px; border: 1px solid #0001; border-radius: 50%; }
 .swatches span:nth-child(1) { background: #eee5d8; }
